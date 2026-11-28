@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌍 Explorers</title>
+<style>
+:root{--primary:#4f46e5;--cyan:#06b6d4;--ink:#20243a;--muted:#697087;--surface:#fff;--bg:#f4f7fb}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
+body{background:var(--bg);color:var(--ink);line-height:1.5}
+.hero{background:linear-gradient(135deg,var(--primary),var(--cyan));color:white;padding:52px 20px;text-align:center}
+.hero h1{font-size:clamp(2rem,5vw,3rem);margin-bottom:8px}
+.container{max-width:1150px;margin:auto;padding:25px 18px 40px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:-48px;margin-bottom:25px}
+.stat,.glass,.suggestion-card{background:var(--surface);border-radius:20px;box-shadow:0 10px 32px #17255412}
+.stat{text-align:center;padding:19px 12px}
+.stat-number{font-size:29px;font-weight:800;color:var(--primary)}
+.stat-label{font-size:14px;color:var(--muted)}
+.glass{padding:23px;margin-bottom:22px}
+.section-title{font-size:21px;margin-bottom:15px}
+input,select,textarea{width:100%;border:1px solid #dce1ed;background:white;padding:13px 14px;border-radius:12px;margin:0 0 13px;font-size:15px;color:var(--ink)}
+textarea{resize:vertical}
+button{cursor:pointer;border:0;font-weight:650;border-radius:11px;padding:10px 14px}
+.button{width:100%;padding:14px;background:linear-gradient(135deg,var(--primary),var(--cyan));color:white;font-size:16px}
+.button:disabled{opacity:.6;cursor:wait}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}
+.form-grid .wide{grid-column:1/-1}
+#message{margin-top:10px;font-weight:600;color:#15803d;min-height:22px}
+.identity-gate{position:fixed;inset:0;z-index:1000;background:rgba(15,23,42,.72);display:flex;align-items:center;justify-content:center;padding:20px}
+.identity-panel{width:min(100%,430px);background:white;border-radius:22px;padding:28px;box-shadow:0 25px 80px #0004;text-align:center}
+.identity-panel h2{font-size:24px;margin-bottom:8px}
+.identity-panel p{color:var(--muted);margin-bottom:18px}
+.identity-panel .button{margin-top:2px}
+.identity-note{font-size:12px;color:var(--muted);margin-top:12px}
+body.identity-required{overflow:hidden}
+.search-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:3px 0 15px}
+.chip{background:#eef0ff;color:#4842bb;border:1px solid transparent;border-radius:999px;padding:8px 13px}
+.chip.active{background:var(--primary);color:white}
+.content-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:20px;align-items:start}
+.suggestion-card{padding:20px;margin-bottom:15px}
+.card-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.card-title{font-size:19px;font-weight:750;overflow-wrap:anywhere}
+.category-tag{display:inline-block;background:#e8f8fb;color:#087b91;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;margin:8px 0}
+.meta{font-size:13px;color:var(--muted);margin:3px 0 10px}
+.description{white-space:pre-wrap;overflow-wrap:anywhere;margin:9px 0 14px}
+.card-actions{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid #edf0f5;padding-top:13px}
+.action{background:#f0f2f8;color:#3f4560}
+.action.like{background:#fff0f2;color:#c0264b}
+.action:disabled{opacity:.55;cursor:not-allowed}
+.liked-by{font-size:13px;color:var(--muted);margin-top:10px;overflow-wrap:anywhere}
+.side-card{background:white;border-radius:18px;padding:18px;margin-bottom:15px;box-shadow:0 8px 25px #1725540d}
+.side-card h3{font-size:17px;margin-bottom:12px}
+.rank-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #eef0f5;font-size:14px}
+.rank-row:last-child{border:0}
+.rank-name{font-weight:650}
+.muted{color:var(--muted)}
+.empty-state{text-align:center;padding:38px 15px;color:var(--muted)}
+.footer{text-align:center;padding:28px 15px 40px;color:#777;font-size:14px}
+.hidden{display:none!important}
+@media(max-width:760px){.content-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.glass{padding:18px}.container{padding-inline:13px}}
+
+
+/* ===== Explorers Club: Neon Expedition theme ===== */
+:root{
+  --primary:#6254f5;
+  --cyan:#22d3ee;
+  --ink:#17203a;
+  --muted:#68738d;
+  --bg:#f4f6ff;
+  --surface:rgba(255,255,255,.94);
+}
+body{
+  background:
+    radial-gradient(circle at 12% 18%,rgba(98,84,245,.15),transparent 28rem),
+    radial-gradient(circle at 88% 38%,rgba(34,211,238,.13),transparent 27rem),
+    radial-gradient(circle at 48% 92%,rgba(251,113,133,.09),transparent 30rem),
+    #f6f7fc;
+  background-attachment:fixed;
+}
+.hero{
+  min-height:300px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:76px 20px 100px;
+  background:linear-gradient(118deg,#10152f 0%,#28205e 34%,#4935a8 66%,#087e91 100%);
+  background-size:180% 180%;
+  animation:auroraShift 12s ease-in-out infinite alternate;
+}
+.hero:before{
+  content:"";position:absolute;z-index:-1;width:520px;height:520px;border-radius:50%;
+  right:-120px;top:-310px;border:1px solid #ffffff28;
+  box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06,0 0 90px #22d3ee22;
+  animation:orbitSlow 22s linear infinite;
+}
+.hero:after{
+  content:"";position:absolute;z-index:-1;width:340px;height:340px;border-radius:50%;
+  left:-120px;bottom:-245px;border:1px solid #ffffff30;
+  box-shadow:0 0 0 30px #ffffff08,0 0 0 65px #ffffff05,0 0 80px #fb718522;
+  animation:orbitSlow 18s linear infinite reverse;
+}
+.hero h1{
+  font-size:clamp(2.6rem,7vw,4.5rem);
+  letter-spacing:-2.8px;line-height:1.05;
+  background:linear-gradient(95deg,#fff 8%,#b8f5ff 38%,#d8caff 67%,#ffe0a8 92%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 8px 24px #080b3d88);
+  animation:heroEntrance .95s cubic-bezier(.16,1,.3,1) both, titleGlow 4s ease-in-out 1s infinite alternate;
+}
+.hero p{
+  margin-top:19px;padding:10px 19px;
+  color:#f4f3ff;border:1px solid #ffffff50;border-radius:999px;
+  background:linear-gradient(100deg,#ffffff1c,#ffffff0b);
+  backdrop-filter:blur(12px);
+  letter-spacing:2px;text-transform:uppercase;font-size:11px;font-weight:800;
+  box-shadow:0 8px 30px #050a2d35;
+  animation:heroEntrance 1s .18s cubic-bezier(.16,1,.3,1) both;
+}
+.container{margin-top:-5px}
+.stat{
+  border:1px solid #ffffff;
+  background:linear-gradient(145deg,#fff,#f8f8ff);
+  box-shadow:0 12px 35px #202b5b12;
+  animation:floatIn .7s both;
+}
+.stat:nth-child(2){animation-delay:.08s}
+.stat:nth-child(3){animation-delay:.16s}
+.stat-number{
+  background:linear-gradient(120deg,#6254f5,#06a6b7 58%,#f07891);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.glass,.side-card,.suggestion-card{
+  border:1px solid #e6e9f6;
+  box-shadow:0 14px 38px rgba(27,36,83,.065);
+  backdrop-filter:blur(15px);
+}
+.glass{background:rgba(255,255,255,.88)}
+.section-title{color:#20294a}
+.section-title:after{
+  width:42px;height:4px;
+  background:linear-gradient(90deg,#6254f5,#22d3ee,#fb7185);
+  box-shadow:0 2px 9px #6254f533;
+}
+input,select,textarea{
+  border:1px solid #e0e4f2;background:#fbfcff;
+  transition:all .24s ease;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:#766af6;box-shadow:0 0 0 4px #6254f51c,0 5px 16px #6254f510;
+  transform:translateY(-1px);
+}
+.button{
+  background:linear-gradient(105deg,#5545e8 0%,#7964f5 42%,#089eae 78%,#fb7185 115%);
+  background-size:220% 100%;
+  box-shadow:0 10px 24px #5545e83b;
+  transition:background-position .55s ease,transform .25s ease,box-shadow .25s ease;
+}
+.button:hover{
+  background-position:100% 0;transform:translateY(-3px);
+  box-shadow:0 15px 32px #5545e84a;
+}
+.button:active{transform:translateY(0) scale(.985)}
+.chip{
+  border:1px solid #e4e5fa;background:#f0f0ff;color:#5146c8;
+  transition:all .22s ease;
+}
+.chip:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 7px 17px #6254f52a}
+.chip.active{
+  color:white;border-color:transparent;
+  background:linear-gradient(110deg,#6254f5,#0ba5b6);
+  box-shadow:0 7px 18px #6254f53b;
+}
+.suggestion-card{
+  border-radius:21px;
+  transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s,border-color .32s;
+  animation:cardPop .55s cubic-bezier(.2,.8,.2,1) both;
+}
+.suggestion-card:before{
+  width:5px;background:linear-gradient(180deg,#6254f5 0%,#22d3ee 55%,#fb7185 100%);
+  box-shadow:2px 0 13px #6254f52b;
+}
+.suggestion-card:hover{
+  transform:translateY(-6px) scale(1.008);
+  border-color:#cbc8ff;
+  box-shadow:0 22px 45px rgba(48,48,125,.14);
+}
+.card-title{color:#20294a}
+.category-tag{
+  color:#4d43c5;border:1px solid #e3e0ff;
+  background:linear-gradient(100deg,#f0edff,#e5fbff);
+}
+.action{
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.action:hover{transform:translateY(-2px) scale(1.025);box-shadow:0 6px 13px #26345b17}
+.action.like{background:#fff0f3;color:#c83d69}
+.action.like:not(:disabled):hover{background:#ffe0e9}
+.side-card{
+  background:linear-gradient(145deg,#fff,#fbfbff);
+  transition:transform .28s ease,box-shadow .28s ease;
+}
+.side-card:hover{transform:translateY(-5px);box-shadow:0 19px 40px #202b5b14}
+.side-card h3{color:#272c55}
+.rank-row:first-child .rank-name{color:#5949df}
+.empty-state{background:linear-gradient(135deg,#fff,#f6f8ff);border:1px dashed #c9cbed}
+.identity-gate{
+  background:radial-gradient(circle at 18% 18%,#6254f566,transparent 32%),radial-gradient(circle at 85% 82%,#06b6d455,transparent 32%),#0b102bdc;
+  backdrop-filter:blur(16px);
+}
+.identity-panel{
+  border:1px solid #ffffffb8;
+  background:linear-gradient(145deg,#fff,#f5f6ff);
+  box-shadow:0 30px 100px #080b315c;
+  animation:gateCard .65s cubic-bezier(.16,1,.3,1) both;
+}
+.identity-panel h2{
+  background:linear-gradient(100deg,#5545e8,#089eae);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.footer{color:#8790a7}
+@keyframes auroraShift{0%{background-position:0% 40%}100%{background-position:100% 60%}}
+@keyframes orbitSlow{to{transform:rotate(360deg)}}
+@keyframes heroEntrance{from{opacity:0;transform:translateY(28px) scale(.97);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes titleGlow{from{filter:drop-shadow(0 8px 20px #080b3d66)}to{filter:drop-shadow(0 8px 32px #22d3ee55)}}
+@keyframes floatIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardPop{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes gateCard{from{opacity:0;transform:translateY(25px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:760px){
+  .hero{min-height:260px;padding:62px 16px 82px}
+  .hero h1{letter-spacing:-1.6px}
+  .hero p{letter-spacing:1.2px;font-size:10px}
+  .suggestion-card:hover{transform:translateY(-3px)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+</style>
+</head>
+<body class="identity-required">
+<div class="identity-gate" id="identityGate" role="dialog" aria-modal="true" aria-labelledby="identityTitle">
+  <div class="identity-panel">
+    <h2 id="identityTitle">👋 Welcome, Explorer!</h2>
+    <p>Please choose your name to enter the community. Your name identifies your suggestions and likes on this device.</p>
+    <select id="entryName" aria-label="Choose your name">
+      <option value="">Select Your Name</option>
+      <option>Chandan</option><option>Ladoo</option><option>Smrity</option>
+      <option>Prerna</option><option>Himanshu</option><option>Parul</option>
+      <option>Ankur</option><option>Prakash</option><option>Kishu</option>
+    </select>
+    <button class="button" id="enterCommunity" type="button">Enter Community →</button>
+    
+    <div class="identity-note">Choosing a name lets you manage your suggestions and have your likes attributed to you. You can also continue anonymously.</div>
+  </div>
+</div>
+<header class="hero">
+  <h1>🌍 Explorers Club</h1>
+  <p>Discover • Recommend • Explore</p>
+</header>
+<main class="container">
+  <section class="stats" aria-label="Community statistics">
+    <div class="stat"><div class="stat-number" id="totalSuggestions">0</div><div class="stat-label">Suggestions</div></div>
+    <div class="stat"><div class="stat-number" id="totalLikes">0</div><div class="stat-label">Likes</div></div>
+    <div class="stat"><div class="stat-number" id="topExplorer">—</div><div class="stat-label">Top Explorer</div></div>
+  </section>
+
+  <section class="glass" id="suggestionForm">
+    <h2 class="section-title" id="formHeading">✨ Share Something Amazing</h2>
+    <div class="form-grid">
+      <input id="userName" type="text" aria-label="Your name" readonly
+        placeholder="Your selected explorer name">
+      <input id="title" type="text" maxlength="120" placeholder="Title *">
+      <select id="category" aria-label="Category">
+        <option>Restaurant</option><option>Cafe</option><option>Food</option>
+        <option>Tourist Place</option><option>Resort</option><option>Trip</option>
+        <option>Movie</option><option>Book</option><option>Shopping</option>
+        <option>App</option><option>Other</option>
+      </select>
+      <input id="location" type="text" maxlength="180" placeholder="Location (optional)">
+      <textarea class="wide" id="description" rows="4" maxlength="2000" placeholder="Why should others try it? *"></textarea>
+    </div>
+    <button class="button" id="saveButton" type="button" onclick="addSuggestion()">🚀 Share Discovery</button>
+    <button class="action hidden" id="cancelEdit" type="button" onclick="cancelEditing()" style="margin-top:9px;width:100%">Cancel edit</button>
+    <div id="message" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="glass">
+    <h2 class="section-title">🔍 Discover Recommendations</h2>
+    <div class="search-grid">
+      <input id="searchTitle" type="search" placeholder="Search by title..." aria-label="Search by title">
+      <input id="searchCategory" type="search" placeholder="Search by category..." aria-label="Search by category">
+      <input id="searchExplorer" type="search" placeholder="Search explorer name..." aria-label="Search by explorer">
+      <input id="searchLocation" type="search" placeholder="Search by location..." aria-label="Search by location">
+    </div>
+    <div class="chips" id="categoryChips" aria-label="Filter by category">
+      <button class="chip active" data-category="All">All</button>
+      <button class="chip" data-category="Food">Food</button>
+      <button class="chip" data-category="Restaurant">Restaurant</button>
+      <button class="chip" data-category="Cafe">Cafe</button>
+      <button class="chip" data-category="Trip">Trip</button>
+      <button class="chip" data-category="Tourist Place">Tourist Place</button>
+      <button class="chip" data-category="Movie">Movie</button>
+      <button class="chip" data-category="Book">Book</button>
+      <button class="chip" data-category="Shopping">Shopping</button>
+      <button class="chip" data-category="Other">Other</button>
+    </div>
+  </section>
+
+  <div class="content-grid">
+    <section>
+      <h2 class="section-title">✨ Community Discoveries</h2>
+      <div id="suggestionsContainer"><div class="glass empty-state">Loading discoveries…</div></div>
+    </section>
+    <aside>
+      <div class="side-card">
+        <h3>🔥 Trending · Most Liked</h3>
+        <div id="trendingList" class="muted">Loading…</div>
+      </div>
+      <div class="side-card">
+        <h3>🏆 Community Leaderboard</h3>
+        <div id="leaderboard" class="muted">Loading…</div>
+      </div>
+    </aside>
+  </div>
+</main>
+<footer class="footer">Built for Chandan, Ladoo, Smrity, Prerna, Himanshu, Parul, Ankur, Prakash and Kishu ❤️</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {
+  getDatabase, ref, push, onValue, runTransaction, update, remove
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC8h9A-5Cc1LNzmaKrWFKLEFcY_RXPbRvA",
+  authDomain: "cab-pillar-no-locator.firebaseapp.com",
+  databaseURL: "https://cab-pillar-no-locator-default-rtdb.firebaseio.com",
+  projectId: "cab-pillar-no-locator",
+  storageBucket: "cab-pillar-no-locator.firebasestorage.app",
+  messagingSenderId: "162288222300",
+  appId: "1:162288222300:web:d2f5ec5a6b177390bea699"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const suggestionsRef = ref(db, "explorers");
+const explorerNames = ["Chandan","Ladoo","Smrity","Prerna","Himanshu","Parul","Ankur","Prakash","Kishu"];
+let suggestions = [];
+let activeCategory = "All";
+let editingId = null;
+
+const $ = id => document.getElementById(id);
+const safeKey = name => String(name).replace(/[.#$/\[\]]/g, "_");
+const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[ch]));
+const likeNames = item => Object.values(item.likes || {}).filter(Boolean);
+const likeCount = item => likeNames(item).length;
+const dateLabel = timestamp => {
+  if (!timestamp) return "Date unavailable";
+  const date = new Date(timestamp);
+  return Number.isNaN(date.getTime()) ? "Date unavailable" : date.toLocaleString();
+};
+const setMessage = message => { $("message").textContent = message; };
+
+// A required name gate appears on first visit. The chosen name is remembered
+// on this browser so likes and ownership checks use the same identity on return.
+function enterWithName(name) {
+  if (!explorerNames.includes(name)) {
+    $("entryName").focus();
+    return;
+  }
+  $("userName").value = name;
+  localStorage.setItem("explorersDisplayName", name);
+  $("identityGate").classList.add("hidden");
+  document.body.classList.remove("identity-required");
+  renderSuggestions();
+}
+
+const rememberedName = localStorage.getItem("explorersDisplayName");
+if (rememberedName && explorerNames.includes(rememberedName)) {
+  $("entryName").value = rememberedName;
+  enterWithName(rememberedName);
+}
+
+$("enterCommunity").addEventListener("click", () => {
+  const name = $("entryName").value;
+  if (!name) {
+    $("entryName").focus();
+    return;
+  }
+  enterWithName(name);
+});
+$("entryName").addEventListener("keydown", event => {
+  if (event.key === "Enter") $("enterCommunity").click();
+});
+$("continueAnonymous").addEventListener("click", () => {
+  $("userName").value = "";
+  localStorage.removeItem("explorersDisplayName");
+  $("identityGate").classList.add("hidden");
+  document.body.classList.remove("identity-required");
+  renderSuggestions();
+});
+
+function renderStats(items) {
+  const totalLikes = items.reduce((sum, item) => sum + likeCount(item), 0);
+  const explorerTotals = {};
+  items.forEach(item => {
+    if (item.user) explorerTotals[item.user] = (explorerTotals[item.user] || 0) + 1;
+  });
+  const top = Object.entries(explorerTotals).sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0]))[0];
+  $("totalSuggestions").textContent = items.length;
+  $("totalLikes").textContent = totalLikes;
+  $("topExplorer").textContent = top ? top[0] : "—";
+}
+
+function renderLeaderboard(items) {
+  const stats = {};
+  items.forEach(item => {
+    if (!item.user) return;
+    if (!stats[item.user]) stats[item.user] = { suggestions: 0, likes: 0 };
+    stats[item.user].suggestions++;
+    stats[item.user].likes += likeCount(item);
+  });
+  const leaders = Object.entries(stats).sort((a,b) =>
+    b[1].likes-a[1].likes || b[1].suggestions-a[1].suggestions || a[0].localeCompare(b[0])
+  );
+  $("leaderboard").innerHTML = leaders.length ? leaders.map(([name, data], i) =>
+    `<div class="rank-row"><span><span class="muted">${i+1}.</span> <span class="rank-name">${escapeHTML(name)}</span></span><span>${data.likes} ❤️ · ${data.suggestions} posts</span></div>`
+  ).join("") : '<p class="muted">No explorers yet.</p>';
+}
+
+function renderTrending(items) {
+  const trending = [...items].sort((a,b) => likeCount(b)-likeCount(a) || (b.createdAt||0)-(a.createdAt||0)).slice(0,5);
+  $("trendingList").innerHTML = trending.length ? trending.map(item =>
+    `<div class="rank-row"><span class="rank-name">${escapeHTML(item.title || "Untitled")}</span><strong>${likeCount(item)} ❤️</strong></div>`
+  ).join("") : '<p class="muted">No suggestions yet.</p>';
+}
+
+function filteredItems() {
+  const title = $("searchTitle").value.trim().toLowerCase();
+  const category = $("searchCategory").value.trim().toLowerCase();
+  const explorer = $("searchExplorer").value.trim().toLowerCase();
+  const location = $("searchLocation").value.trim().toLowerCase();
+  return [...suggestions]
+    .filter(item => activeCategory === "All" || String(item.category || "").toLowerCase() === activeCategory.toLowerCase())
+    .filter(item => String(item.title || "").toLowerCase().includes(title))
+    .filter(item => String(item.category || "").toLowerCase().includes(category))
+    .filter(item => String(item.user || "").toLowerCase().includes(explorer))
+    .filter(item => String(item.location || "").toLowerCase().includes(location))
+    .sort((a,b) => (b.createdAt || 0) - (a.createdAt || 0));
+}
+
+function renderSuggestions() {
+  const items = filteredItems();
+  if (!items.length) {
+    $("suggestionsContainer").innerHTML = `<div class="glass empty-state"><h3>🌟 No Discoveries Found</h3><p>Try another search or be the first to share a hidden gem.</p></div>`;
+    return;
+  }
+  const currentUser = $("userName").value;
+  $("suggestionsContainer").innerHTML = items.map(item => {
+    const names = likeNames(item);
+    const liked = currentUser ? Boolean(item.likes?.[safeKey(currentUser)]) : false;
+    const own = currentUser && currentUser === item.user;
+    return `<article class="suggestion-card">
+      <div class="card-top"><div>
+        <div class="card-title">${escapeHTML(item.title || "Untitled")}</div>
+        <span class="category-tag">${escapeHTML(item.category || "Other")}</span>
+      </div></div>
+      <div class="meta">👤 ${escapeHTML(item.user || "Explorer")} ${item.location ? ` · 📍 ${escapeHTML(item.location)}` : ""}</div>
+      <div class="meta">🕒 Added ${escapeHTML(dateLabel(item.createdAt))}${item.updatedAt ? " · Edited" : ""}</div>
+      <p class="description">${escapeHTML(item.description || "")}</p>
+      <div class="card-actions">
+        <button class="action like" data-action="like" data-id="${escapeHTML(item.id)}" ${!currentUser || liked ? "disabled" : ""}>${liked ? "❤️ Liked" : "🤍 Like"} · ${likeCount(item)}</button>
+        ${own ? `<button class="action" data-action="edit" data-id="${escapeHTML(item.id)}">✏️ Edit</button><button class="action" data-action="delete" data-id="${escapeHTML(item.id)}">🗑️ Delete</button>` : ""}
+      </div>
+      <div class="liked-by">${names.length ? `❤️ Liked by: ${names.map(escapeHTML).join(", ")}` : "Be the first to like this discovery."}</div>
+    </article>`;
+  }).join("");
+}
+
+function refreshUI() {
+  renderStats(suggestions);
+  renderLeaderboard(suggestions);
+  renderTrending(suggestions);
+  renderSuggestions();
+}
+
+// Realtime updates: all connected clients receive database changes automatically.
+onValue(suggestionsRef, snapshot => {
+  const data = snapshot.val() || {};
+  suggestions = Object.entries(data).map(([id, item]) => ({ ...item, id }));
+  refreshUI();
+}, error => {
+  $("suggestionsContainer").innerHTML = `<div class="glass empty-state">Could not load suggestions: ${escapeHTML(error.message)}</div>`;
+});
+
+window.addSuggestion = async function() {
+  const user = $("userName").value;
+  const title = $("title").value.trim();
+  const category = $("category").value;
+  const location = $("location").value.trim();
+  const description = $("description").value.trim();
+  // All suggestion fields are optional. If no name is selected, save as an
+  // anonymous contribution; edit/delete ownership actions require a named profile.
+  const button = $("saveButton");
+  button.disabled = true;
+  try {
+    if (editingId) {
+      const existing = suggestions.find(item => item.id === editingId);
+      if (!existing || existing.user !== user) throw new Error("You can only edit your own suggestion.");
+      await update(ref(db, `explorers/${editingId}`), { title, category, location, description, updatedAt: Date.now() });
+      setMessage("✅ Suggestion updated!");
+      cancelEditing();
+    } else {
+      await push(suggestionsRef, { user, title, category, location, description, likes: {}, createdAt: Date.now() });
+      setMessage("✅ Discovery shared! It now appears in the community feed.");
+      $("title").value = "";
+      $("location").value = "";
+      $("description").value = "";
+    }
+  } catch (error) {
+    setMessage(`Could not save: ${error.message}`);
+  } finally {
+    button.disabled = false;
+  }
+};
+
+window.cancelEditing = function() {
+  editingId = null;
+  $("formHeading").textContent = "✨ Share Something Amazing";
+  $("saveButton").textContent = "🚀 Share Discovery";
+  $("cancelEdit").classList.add("hidden");
+  $("title").value = "";
+  $("location").value = "";
+  $("description").value = "";
+  setMessage("");
+};
+
+$("suggestionsContainer").addEventListener("click", async event => {
+  const button = event.target.closest("button[data-action]");
+  if (!button) return;
+  const { action, id } = button.dataset;
+  const item = suggestions.find(entry => entry.id === id);
+  if (!item) return;
+  const currentUser = $("userName").value;
+  if (!currentUser) { setMessage("Select your name first to like, edit, or delete."); return; }
+
+  if (action === "like") {
+    if (item.likes?.[safeKey(currentUser)]) return;
+    try {
+      // Transaction makes the one-like-per-selected-name check atomic.
+      await runTransaction(ref(db, `explorers/${id}/likes`), likes => {
+        likes = likes || {};
+        if (likes[safeKey(currentUser)]) return;
+        likes[safeKey(currentUser)] = true;
+        return likes;
+      });
+    } catch (error) { setMessage(`Could not like this suggestion: ${error.message}`); }
+  }
+
+  if (action === "edit") {
+    if (item.user !== currentUser) { setMessage("You can only edit your own suggestion."); return; }
+    editingId = id;
+    $("formHeading").textContent = "✏️ Edit Your Suggestion";
+    $("title").value = item.title || "";
+    $("category").value = item.category || "Other";
+    $("location").value = item.location || "";
+    $("description").value = item.description || "";
+    $("saveButton").textContent = "💾 Save Changes";
+    $("cancelEdit").classList.remove("hidden");
+    $("suggestionForm").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  if (action === "delete") {
+    if (item.user !== currentUser) { setMessage("You can only delete your own suggestion."); return; }
+    if (!confirm(`Delete "${item.title}"? This cannot be undone.`)) return;
+    try {
+      await remove(ref(db, `explorers/${id}`));
+      if (editingId === id) cancelEditing();
+      setMessage("🗑️ Suggestion deleted.");
+    } catch (error) { setMessage(`Could not delete: ${error.message}`); }
+  }
+});
+
+["searchTitle","searchCategory","searchExplorer","searchLocation"].forEach(id =>
+  $(id).addEventListener("input", renderSuggestions)
+);
+$("userName").addEventListener("change", renderSuggestions);
+$("categoryChips").addEventListener("click", event => {
+  const chip = event.target.closest("button[data-category]");
+  if (!chip) return;
+  activeCategory = chip.dataset.category;
+  $("categoryChips").querySelectorAll(".chip").forEach(button =>
+    button.classList.toggle("active", button === chip)
+  );
+  renderSuggestions();
+});
+</script>
+</body>
+</html>
